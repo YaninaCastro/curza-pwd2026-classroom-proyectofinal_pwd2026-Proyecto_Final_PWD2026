@@ -44,7 +44,7 @@ apiAxios.interceptors.request.use((config) => {   //Un interceptor es una funci�
     }
   }
 
-  return config;
+  return config; //retorna la configuración del encabezado
 });
 
 // Renueva el access token si venció.
