@@ -47,6 +47,27 @@ def create_app():
     app.register_blueprint(roles)
     app.register_blueprint(auth)
 
+
+    @jwt.unauthorized_loader        #@jwt.unauthorized_loader,  @jwt.invalid_token_loader, @jwt.expired_token_loader, decoradores que brinda
+    def token_faltante(motivo):     #la extensión Flask-JWT-Extended que verifica los JWT.
+        return jsonify({
+            'message': 'No se proporcionó un token'
+        }), 401
+
+
+    @jwt.invalid_token_loader
+    def token_invalido(motivo):   #el contenido del parámetro "motivo" lo proporciona Flask-JWT-Extended que ontiene información sobre por qué el token fallo y fallo y que se le puede colocar cualquier nombre
+        return jsonify({
+            'message': 'El token es inválido'
+        }), 422
+
+
+    @jwt.expired_token_loader
+    def token_vencido(jwt_header, jwt_payload):    #parámetros de la extensión jwt_header: contiene el encabezado del JWT, jwt_payload: contiene el contenido del JWT (sus claims).
+        return jsonify({
+            'message': 'El token ha vencido'
+        }), 401
+
     @app.route('/')
     @app.route('/<nombre>')
     def home(nombre=None):
