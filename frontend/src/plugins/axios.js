@@ -49,17 +49,20 @@ apiAxios.interceptors.request.use((config) => {   //Un interceptor es una funci�
 
 // Renueva el access token si venció.
 apiAxios.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    const peticion = error.config;
-
+  (response) => response, //Esta función se ejecuta cuando la respuesta es exitosa.Simplemente devuelve la respuesta sin modificarla
+                          //Axios entrega esa respuesta al código que hizo la petición.
+  async (error) => {  //función se ejecuta cuando Axios recibe un error.
+    const peticion = error.config; //Recuperar la petición que produjo el error.Cuando Axios produce un error, guarda dentro de ese error la configuración de la petición que falló
+                                  //por ejemplo:  method, url,headers (Authorization: "Bearer token_vencido")
 
     if (
-      error.response?.status !== 401 ||
-      !peticion ||
-      peticion._retry ||
-      peticion.url?.includes("/auth/login") ||
-      peticion.url?.includes("/auth/refresh")
+      error.response?.status !== 401 || //Comprueba si el código HTTP de la respuesta es distinto de 401.401 significa Unauthorized: 
+      //la petición no está autorizada.Si es 404, 500 u otro error, esta condición es verdadera y no intenta renovar el token
+      !peticion ||  //Comprueba si no existe una configuración de petición.Si no tengo la petición original, no se puede volver a ejecutar.
+      peticion._retry || //Comprueba si esa petición ya fue reintentada.
+      peticion.url?.includes("/auth/login") || //si es true devuelve el error sin intentar renovar el token, ya que puede ser por credenciales inválidas,
+                                               //para que el usuario reintente sin que se genere una renovación de token(refresh) ya que no correspondería.
+      peticion.url?.includes("/auth/refresh")  
     ) {
       return Promise.reject(error);
     }
