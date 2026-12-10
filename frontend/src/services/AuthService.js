@@ -34,6 +34,10 @@ class AuthServices {
       return false;
     }
   }
+  async verificarSesion() {
+  const response = await axios.get("/auth/me");
+  return response.data;
+  }
 }
 
 export default AuthServices;
