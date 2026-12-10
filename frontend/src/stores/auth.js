@@ -16,6 +16,7 @@ export const useAuthStore = defineStore( //defineStore() permite crear un Store 
     const service = new AuthServices();
     const errors = ref([]);
     const status_code = ref(null);
+    const sesion_verificada = ref(false);
 
 
     //Este método recibe los datos ingresados por el usuario y llama al servicio de autenticación.
@@ -34,6 +35,7 @@ export const useAuthStore = defineStore( //defineStore() permite crear un Store 
       jwt.value = service.auth_user.jwt;
       refresh_token.value = service.auth_user.refresh_token;
       rol_user.value = service.auth_user.rol;
+      sesion_verificada.value = false;
 
       return true;
     }
@@ -45,7 +47,32 @@ export const useAuthStore = defineStore( //defineStore() permite crear un Store 
       jwt.value = "";
       refresh_token.value = "";
       rol_user.value = "";
+      sesion_verificada.value = false;
       errors.value = [];
+    }
+
+
+    
+    async function verificarSesion() {
+       if (sesion_verificada.value) {
+        return is_authenticated.value;
+      }
+      if (!refresh_token.value || !is_authenticated.value) {
+        logout();
+        sesion_verificada.value = true
+        return false;
+      }
+
+      try {
+        await service.verificarSesion();
+        sesion_verificada.value = true
+        return true;
+
+      } catch (error) {
+        logout();
+        sesion_verificada.value = true
+        return false;
+      }
     }
 
     return {
@@ -56,8 +83,10 @@ export const useAuthStore = defineStore( //defineStore() permite crear un Store 
       rol_user,
       errors,
       status_code,
+       sesion_verificada,
       login,
       logout,
+      verificarSesion,
     };
   },
   { persist: true },
