@@ -11,7 +11,6 @@
           v-model="user.usuario"
           type="text"
           placeholder="Ingresá tu usuario"
-          autocomplete="username"
           required
         />
 
@@ -21,7 +20,6 @@
           v-model="user.password"
           type="password"
           placeholder="Ingresá tu contraseña"
-          autocomplete="current-password"
           required
         />
 
