@@ -26,7 +26,6 @@
         />
 
         <p v-if="error" class="error-message">{{ error }}</p>
-        <p v-if="mensaje" class="success-message">{{ mensaje }}</p>
 
         <button type="submit" :disabled="cargando">
           {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
@@ -40,11 +39,9 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useAuthStore } from '../stores/auth'
-import { storeToRefs } from 'pinia'
 import { useRouter } from "vue-router";
 
 const authStore = useAuthStore()
-const { is_authenticated } = storeToRefs(authStore)
 const router = useRouter();
 
 const user = reactive({
@@ -53,24 +50,26 @@ const user = reactive({
 })
 
 const error = ref('')
-const mensaje = ref('')
 const cargando = ref(false)
 
 async function iniciarSesion() {
   error.value = ''
-  mensaje.value = ''
   cargando.value = true
 
   try {
     const success = await authStore.login(user)
 
-    if (success && is_authenticated.value) {
-      await router.push({ name: "Home" });
+    if (success && authStore.is_authenticated) {
+      await router.push({ name: "Home" })
     } else {
       error.value =
         authStore.errors[0]?.message ||
-        "Usuario o contraseña incorrectos.";
+        "Usuario o contraseña incorrectos."
     }
+
+  } catch (e) {
+    error.value = 'Ocurrió un error al intentar iniciar sesión.'
+
   } finally {
     cargando.value = false
   }
