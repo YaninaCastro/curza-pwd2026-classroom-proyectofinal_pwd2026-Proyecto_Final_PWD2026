@@ -11,7 +11,7 @@
     <nav>
       <RouterLink
         v-for="opcion in opciones"
-        :key="opcion.path"
+        :key="opcion.path"  
         :to="opcion.path"
         class="menu-boton"
       >
@@ -20,6 +20,10 @@
     </nav>
   </main>
 </template>
+
+<!--- v-for: recorre las opciones que previamente filtraste por rol.
+- opcion.name: muestra el nombre del módulo.
+- :to="opcion.path": establece la dirección a la que navegará cuando se presiona el enlace.-->
 
 <script setup>
 import { computed } from "vue";
