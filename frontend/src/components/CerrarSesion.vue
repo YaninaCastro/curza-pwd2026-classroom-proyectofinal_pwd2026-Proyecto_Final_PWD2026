@@ -18,7 +18,7 @@ const router = useRouter();
 
 function cerrarSesion() {
   authStore.logout();
-  router.replace({ name: "Login" });
+  router.replace({ name: "Login" });   //router.replace() reemplaza la entrada actual del historial de navegación, a diferencia de router.push(), que agrega una nueva
 }
 </script>
 
