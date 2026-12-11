@@ -23,7 +23,8 @@
 
 <!--- v-for: recorre las opciones que previamente filtraste por rol.
 - opcion.name: muestra el nombre del módulo.
-- :to="opcion.path": establece la dirección a la que navegará cuando se presiona el enlace.-->
+- :to="opcion.path": establece la dirección a la que navegará cuando se presiona el enlace.
+RouterLink es un componente de Vue Router que permite navegar sin tener que escribir manualmente router.push().-->
 
 <script setup>
 import { computed } from "vue";
