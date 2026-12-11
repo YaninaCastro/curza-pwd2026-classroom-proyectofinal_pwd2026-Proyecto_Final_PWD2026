@@ -27,7 +27,7 @@ apiAxios.interceptors.request.use((config) => {   //Un interceptor es una funci�
   //headers: {...},
   //timeout: 10000}
   //Se podría llamar de otra manera, ej: apiAxios.interceptors.request.use((solicitud) => {
-  const jwt = localStorage.getItem("auth"); //Acá estás buscando en el almacenamiento local del navegador (LocalStorage) un elemento cuya clave sea "auth"
+  const jwt = localStorage.getItem("auth"); //Acá está buscando en el almacenamiento local del navegador (LocalStorage) un elemento cuya clave sea "auth"
 //LocalStorage guarda información en formato texto
 //localStorage es una funcionalidad que ya viene incorporada en los navegadores web.
 //No se necesitá instalarla, crearla ni importarla
