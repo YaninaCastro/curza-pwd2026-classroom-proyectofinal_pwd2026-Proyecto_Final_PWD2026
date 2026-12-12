@@ -9,14 +9,14 @@
       </thead>
 
       <tbody>
-        <tr v-for="row in items" :key="row.id">
-          <td v-for="(cell, index) in row.cells" :key="index">
-            {{ cell }}
+        <tr v-for="fila in items" :key="fila.id">
+          <td v-for="(celdas, index) in fila.celda" :key="index">
+            {{ celdas }}
           </td>
           <td v-if="estadoEditable">
             <select
-              :value="row.estado"
-              @change="$emit('cambiar-estado', row.id, $event.target.value)"
+              :value="fila.estado"
+              @change="$emit('cambiar-estado', fila.id, $event.target.value)"
               >
               <option value="pendiente">Pendiente</option>
               <option value="atendido">Atendido</option>
@@ -24,10 +24,10 @@
             </select>
           </td>
           <td v-if="acciones">
-            <button class="btn btn-primary" @click="$emit('editar', row.id)">
+            <button class="btn btn-primary" @click="$emit('editar', fila.id)">
               <mdicon name="pencil"></mdicon> Editar
             </button>
-            <button class="btn btn-danger" @click="$emit('eliminar', row.id)">
+            <button class="btn btn-danger" @click="$emit('eliminar', fila.id)">
               <mdicon name="trash-can"></mdicon> Eliminar
             </button>
           </td>
@@ -65,7 +65,7 @@ const items = computed(() => {
   return props.data.map((item) => ({
     id: item.id,
     estado:item.estado,
-    cells: props.headers
+    celdas: props.headers
       .filter(
         (head) =>
           head.toUpperCase() !== "ACCIONES" &&
@@ -73,7 +73,7 @@ const items = computed(() => {
       )
       .map((head) => {
         const key = Object.keys(item).find(
-          (key) => key.toUpperCase() === head.toUpperCase()
+          (key) => key.toUpperCase() === head.toUpperCase() // .toUpperCase() convierte un texto a mayúsculas.
         );
         return key ? item[key] : "";
       }),
