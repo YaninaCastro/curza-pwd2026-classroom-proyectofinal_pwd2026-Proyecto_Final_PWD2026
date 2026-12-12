@@ -28,7 +28,18 @@
   </section>
 </template>
 
+<!--El padre (DuenoList) le entrega información al hijo (DataTable).
+Lo que recibe	De dónde viene	Para qué sirve
+headers	Definido en DuenoList	Indica las columnas.
+data	duenos, proveniente de Pinia	Contiene los registros.
+acciones	puedeEditar	Habilita u oculta los botones.
+editar	Evento del hijo	Comunica qué registro se quiere editar.
+eliminar	Evento del hijo	Comunica qué registro se quiere eliminar.
+props:headers, data, acciones y estadoEditable
+emits: Los eventos editar, eliminar y cambiar-estado .-->
+
 <script setup>
+  
 import { onMounted, ref } from "vue";
 import { storeToRefs } from "pinia";
 import { useDuenoStore } from "../stores/dueno.js";
@@ -38,9 +49,11 @@ import { useAuthStore } from "../stores/auth.js";
 
 const duenoStore = useDuenoStore();
 const authStore = useAuthStore();
-const { duenos } = storeToRefs(duenoStore); //storeToRefs() mantiene reactiva la lista guardada en Pinia.
-const cargando = ref(true);
+const { duenos } = storeToRefs(duenoStore); //storeToRefs() mantiene reactiva la lista guardada en Pinia
+const cargando = ref(true
+                    
 const emit = defineEmits(["editar"]);
+  
 const puedeEditar = ["Administrador/a", "recepcionista"].includes(
   authStore.rol_user
 );
@@ -55,7 +68,8 @@ function edita(id) {
 }
 
 async function elimina(id) { //elimina(id) pide confirmación antes de llamar al store.
-  if (confirm("¿Seguro que querés eliminar este dueño?")) {
+  if (confirm("¿Seguro que querés eliminar este dueño?")) {   //confirm() es una función de JavaScript que muestra una ventana de confirmación al usuario.
+    //¿Seguro que querés eliminar este dueño?Cancelar(false)Aceptar(true)
     await duenoStore.destroy(id);
   }
 }
