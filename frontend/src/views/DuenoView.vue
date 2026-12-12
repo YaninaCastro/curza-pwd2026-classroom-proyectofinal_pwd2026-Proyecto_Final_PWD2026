@@ -1,3 +1,30 @@
+<template>
+  <main>
+    <CerrarSesion/>
+    
+    <h1>Gestión de dueños</h1>
+
+    <template v-if="mostrarEdicion">
+      <DuenoEdit
+        :id="duenoId"
+        @actualizado="vuelveAlListado"
+        @cancelar="vuelveAlListado"
+      />
+    </template>
+
+    <template v-else>
+      <DuenoCreate v-if="puedeCrear" />
+      <DuenoList :key="actualizarLista" @editar="edita"/>
+    </template>
+  </main>
+</template>
+
+<!--El componente DuenoEdit puede emitir un evento llamado actualizado cuando termina correctamente una edición.
+El padre escucha ese evento y ejecuta:-->
+
+
+
+
 <script setup>
 import { ref } from "vue";
 import DuenoList from "../components/DuenoList.vue";
@@ -29,23 +56,3 @@ function vuelveAlListado() {
 }
 </script>
 
-<template>
-  <main>
-    <CerrarSesion/>
-    
-    <h1>Gestión de dueños</h1>
-
-    <template v-if="mostrarEdicion">
-      <DuenoEdit
-        :id="duenoId"
-        @actualizado="vuelveAlListado"
-        @cancelar="vuelveAlListado"
-      />
-    </template>
-
-    <template v-else>
-      <DuenoCreate v-if="puedeCrear" />
-      <DuenoList :key="actualizarLista" @editar="edita"/>
-    </template>
-  </main>
-</template>
