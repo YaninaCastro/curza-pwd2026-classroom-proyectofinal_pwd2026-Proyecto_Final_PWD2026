@@ -20,7 +20,7 @@
 </template>
 
 <!--El componente DuenoEdit puede emitir un evento llamado actualizado cuando termina correctamente una edición.
-El padre escucha ese evento y ejecuta:-->
+El padre escucha ese evento y ejecuta:vuelveAlListado()-->
 
 
 
